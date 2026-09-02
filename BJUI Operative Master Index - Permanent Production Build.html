@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BJUI Surgery Illustrated — Operative Master Index (2004–2011)</title>
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Interactive anatomical and operative index for BJUI Surgery Illustrated (2004–2011) covering all 93 urological procedures." />
+  <meta name="author" content="BJUI Surgery Illustrated Master Index" />
+  <meta name="robots" content="index, follow" />
+  
+  <!-- Mobile & PWA Configuration -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BJUI Index" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Direct SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 12h-4l-3 9L9 3l-3 9H2'/></svg>" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Prevent blue touch highlight on mobile */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    
+    /* Smooth custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+    
+    /* Safe Area insets for iPhone Notch and Home indicator */
+    .safe-top {
+      padding-top: max(env(safe-area-inset-top), 12px);
+    }
+    .safe-bottom {
+      padding-bottom: max(env(safe-area-inset-bottom), 24px);
+    }
+    
+    .glass-effect {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .badge-glow {
+      box-shadow: 0 0 15px rgba(2, 132, 199, 0.3);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-sky-500 selection:text-white transition-colors duration-200">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-sky-400 border border-sky-500/30 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-2xl flex items-center space-x-2.5 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px] glass-effect">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i>
+    <span id="toast-message" class="text-slate-100">Notification</span>
+  </div>
+
+  <!-- Sticky Mobile-Friendly Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 glass-effect border-b border-slate-800/80 safe-top">
+    <div class="max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center space-x-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-cyan-400 flex items-center justify-center text-white shadow-lg badge-glow shrink-0">
+          <i data-lucide="activity" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-1.5 truncate">
+            BJUI Surgery Illustrated
+            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30 shrink-0">2004–2011</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 font-medium truncate">Operative Master Index (OP01–OP93)</p>
+        </div>
+      </div>
+
+      <!-- Action Tools -->
+      <div class="flex items-center space-x-1 shrink-0">
+        <button id="quick-stats-btn" class="p-2 text-slate-400 hover:text-sky-400 hover:bg-slate-800/60 rounded-xl transition" title="Atlas Statistics">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        </button>
+        <button id="theme-toggle" class="p-2 text-slate-400 hover:text-amber-400 hover:bg-slate-800/60 rounded-xl transition" title="Toggle Theme">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Search & Control Filters -->
+    <div class="max-w-4xl mx-auto px-4 pb-3 pt-1 space-y-2.5">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search by OP# (e.g. OP14), title, author (Ghoneim, Gill), or organ..."
+          class="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm bg-slate-900/90 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 transition shadow-inner"
+          autocomplete="off"
+        />
+        <button id="clear-search" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 hidden">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Navigation tabs -->
+      <div class="flex items-center justify-between gap-2 overflow-x-auto pb-0.5 text-xs">
+        <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800 shrink-0">
+          <button id="tab-anatomical" class="px-3 py-1.5 rounded-lg font-semibold text-xs flex items-center gap-1.5 transition bg-sky-600 text-white shadow">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            Anatomical
+          </button>
+          <button id="tab-quick" class="px-3 py-1.5 rounded-lg font-medium text-xs flex items-center gap-1.5 transition text-slate-400 hover:text-slate-200">
+            <i data-lucide="list-ordered" class="w-3.5 h-3.5"></i>
+            Quick (OP01–OP93)
+          </button>
+          <button id="tab-favorites" class="px-3 py-1.5 rounded-lg font-medium text-xs flex items-center gap-1.5 transition text-slate-400 hover:text-slate-200">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+            Saved (<span id="saved-count">0</span>)
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-1.5 shrink-0">
+          <button id="filter-robot-lap" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-medium text-slate-300 hover:border-sky-500/50 transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            MIS / Robotic
+          </button>
+          <button id="expand-all-btn" class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 transition" title="Expand / Collapse All">
+            <i data-lucide="chevrons-down-up" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-4 py-4 space-y-4 safe-bottom">
+
+    <!-- Active Filter Status -->
+    <div id="filter-banner" class="hidden items-center justify-between bg-sky-950/40 border border-sky-800/40 px-3.5 py-2.5 rounded-xl text-xs text-sky-200">
+      <div class="flex items-center gap-2 truncate">
+        <i data-lucide="filter" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+        <span id="filter-text">Filtered view</span>
+      </div>
+      <button id="reset-filter-btn" class="text-sky-400 hover:underline font-bold shrink-0">Reset Filter</button>
+    </div>
+
+    <!-- Atlas Summary Modal Panel -->
+    <div id="stats-panel" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+          <i data-lucide="info" class="w-3.5 h-3.5 text-sky-400"></i> Atlas Metadata & Stats
+        </h3>
+        <button id="close-stats" class="text-slate-400 hover:text-slate-200 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+          <div class="text-xl font-extrabold text-sky-400">93</div>
+          <div class="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Total Operations</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+          <div class="text-xl font-extrabold text-teal-400">14</div>
+          <div class="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Anatomical Sections</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+          <div class="text-xl font-extrabold text-indigo-400">2004–2011</div>
+          <div class="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Publication Span</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+          <div class="text-xl font-extrabold text-emerald-400">26</div>
+          <div class="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Minimally Invasive</div>
+        </div>
+      </div>
+      <div class="text-[11px] text-slate-400 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80 leading-relaxed">
+        <strong>About:</strong> The <em>Surgery Illustrated</em> series published by the <em>BJU International (BJUI)</em> provides step-by-step masterclass operative techniques across all urological subspecialties.
+      </div>
+    </div>
+
+    <!-- ANATOMICAL HIERARCHY VIEW -->
+    <div id="anatomical-view" class="space-y-3.5"></div>
+
+    <!-- QUICK OP NUMERICAL INDEX VIEW -->
+    <div id="quick-index-view" class="hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Master Numerical List (OP01 to OP93)</span>
+        <span class="text-[11px] text-slate-500">Chronological Release</span>
+      </div>
+      <div id="quick-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+
+    <!-- SAVED FAVORITES VIEW -->
+    <div id="favorites-view" class="hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Saved Operations & Bookmarks</span>
+        <button id="clear-all-favs" class="text-[11px] text-rose-400 hover:underline font-medium">Clear All Saved</button>
+      </div>
+      <div id="favorites-list-container" class="space-y-2.5"></div>
+    </div>
+
+    <!-- No Results Placeholder -->
+    <div id="no-results" class="hidden text-center py-16 px-4 space-y-3">
+      <div class="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 text-slate-400 flex items-center justify-center mx-auto">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
+      </div>
+      <h4 class="text-sm font-semibold text-slate-200">No procedures match your query</h4>
+      <p class="text-xs text-slate-400 max-w-xs mx-auto">Try searching for keywords like "Prostate", "Robotic", "OP14", or authors like "Ghoneim" or "Gill".</p>
+      <button onclick="clearSearchFilter()" class="text-xs text-sky-400 font-bold hover:underline">Reset Search & Filters</button>
+    </div>
+
+  </main>
+
+  <!-- Mobile Floating Scroll-to-Top Button -->
+  <div class="fixed bottom-4 right-4 z-30 flex flex-col space-y-2">
+    <button id="scroll-to-top" class="w-11 h-11 rounded-2xl bg-slate-900/90 text-slate-300 border border-slate-700/80 shadow-2xl flex items-center justify-center transition-all opacity-0 pointer-events-none hover:bg-sky-600 hover:text-white glass-effect">
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <!-- Detail Dialog / Modal -->
+  <div id="op-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg p-5 space-y-4 shadow-2xl animate-in fade-in zoom-in duration-150">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span id="modal-op-code" class="px-2.5 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 border border-sky-500/30 text-xs font-black font-mono">OP00</span>
+            <span id="modal-year" class="text-xs text-slate-400 font-semibold">Published: 2004</span>
+          </div>
+          <h3 id="modal-title" class="text-base sm:text-lg font-bold text-white leading-snug">Operation Title</h3>
+        </div>
+        <button id="modal-close-btn" class="p-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Author(s) & Contributors</span>
+          <p id="modal-authors" class="text-slate-200 font-medium bg-slate-950/80 p-3 rounded-2xl border border-slate-800/80"></p>
+        </div>
+
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Section & Subspecialty</span>
+          <p id="modal-category" class="text-slate-300 font-medium"></p>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-800 flex flex-wrap gap-2">
+        <button id="modal-copy-btn" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          Copy Citation
+        </button>
+        <a id="modal-search-link" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition text-center shadow">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          Search PubMed / BJUI
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION DATA AND LOGIC -->
+  <script>
+    // Complete Master Database (93 Entries with Complete Metainformation)
+    const masterOperations = [
+      // I. KIDNEY & RENAL SURGERY
+      { code: 'OP03', title: 'Cone/Wedge Resection of Renal Cell Carcinoma', year: 2004, authors: 'S. Pahernik, R. Gillitzer, J. W. Thüroff', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'A. Renal Tumours', tags: ['Open', 'Renal', 'Nephrectomy', 'Tumour'] },
+      { code: 'OP16', title: 'Posterior Lumbotomy', year: 2005, authors: 'BJUI Operative Series', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'A. Renal Tumours', tags: ['Lumbotomy', 'Renal Exposure'] },
+      { code: 'OP17', title: 'Tumour Nephrectomy with Vena Cava Thrombus', year: 2005, authors: 'A. Bachmann et al.', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'A. Renal Tumours', tags: ['Open', 'Vascular', 'Oncology', 'Thrombus'] },
+      { code: 'OP40', title: 'Laparoscopic Partial Nephrectomy', year: 2007, authors: 'M. Spaliviero, I. S. Gill', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'A. Renal Tumours', tags: ['Laparoscopic', 'MIS', 'Partial Nephrectomy'] },
+      { code: 'OP56', title: 'Hand-Assisted Radical Laparoscopic Nephrectomy', year: 2008, authors: 'S. P. Sterrett, S. Y. Nakada', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'A. Renal Tumours', tags: ['Laparoscopic', 'Hand-Assisted', 'Nephrectomy'] },
+      { code: 'OP65', title: 'Robotic-Assisted Partial Nephrectomy', year: 2009, authors: 'M. N. Patel, M. Bhandari, M. Menon, C. G. Rogers', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'A. Renal Tumours', tags: ['Robotic', 'MIS', 'Partial Nephrectomy'] },
+      { code: 'OP92', title: 'Zero-Ischaemia Robotic and Laparoscopic Partial Nephrectomy', year: 2011, authors: 'M. B. Patil, I. S. Gill', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'A. Renal Tumours', tags: ['Robotic', 'Laparoscopic', 'Zero-Ischaemia'] },
+      
+      { code: 'OP05', title: 'Anderson–Hynes Pyeloplasty', year: 2004, authors: 'T. W. Hensle, A. Shabsigh', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'B. Renal Reconstruction / UPJ Obstruction', tags: ['Reconstruction', 'UPJ', 'Pyeloplasty'] },
+      { code: 'OP50', title: 'Open Ureterocalycostomy', year: 2008, authors: 'J. Steffens et al.', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'B. Renal Reconstruction / UPJ Obstruction', tags: ['Open', 'Reconstruction', 'Ureterocalycostomy'] },
+      { code: 'OP55', title: 'Robotically Assisted Laparoscopic Pyeloplasty', year: 2008, authors: 'D. Murphy et al.', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'B. Renal Reconstruction / UPJ Obstruction', tags: ['Robotic', 'Laparoscopic', 'Pyeloplasty', 'UPJ'] },
+
+      { code: 'OP38', title: 'Renal Transplant Recipient Surgery', year: 2007, authors: 'J. M. Barry', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'C. Renal Transplantation', tags: ['Transplant', 'Vascular', 'Recipient'] },
+      { code: 'OP64', title: 'Laparoscopic Right Donor Nephrectomy', year: 2009, authors: 'A. Kapoor, S. Lambe, J. P. Whelan', sectionId: 'I', sectionTitle: 'I. KIDNEY & RENAL SURGERY', subsection: 'C. Renal Transplantation', tags: ['Transplant', 'Donor', 'Laparoscopic'] },
+
+      // II. URETER
+      { code: 'OP09', title: 'Cohen Ureteric Reimplantation', year: 2004, authors: 'P.-Y. Mure, P. D. E. Mouriquand', sectionId: 'II', sectionTitle: 'II. URETER', subsection: 'A. Ureteric Reimplantation / Anti-Reflux Surgery', tags: ['Reimplantation', 'Anti-Reflux', 'Pediatric'] },
+      { code: 'OP32', title: 'Politano–Leadbetter Ureteric Reimplantation', year: 2006, authors: 'J. Steffes et al.', sectionId: 'II', sectionTitle: 'II. URETER', subsection: 'A. Ureteric Reimplantation / Anti-Reflux Surgery', tags: ['Reimplantation', 'Anti-Reflux'] },
+      { code: 'OP54', title: 'Lich–Gregoir Extravesical Ureteric Reimplantation', year: 2008, authors: 'H. Riedmiller, E. W. Gerharz', sectionId: 'II', sectionTitle: 'II. URETER', subsection: 'A. Ureteric Reimplantation / Anti-Reflux Surgery', tags: ['Extravesical', 'Reimplantation'] },
+      { code: 'OP77', title: 'Endoscopic Treatment of Vesicoureteral Reflux', year: 2010, authors: 'G. Läckgren, A. J. Kirsch', sectionId: 'II', sectionTitle: 'II. URETER', subsection: 'A. Ureteric Reimplantation / Anti-Reflux Surgery', tags: ['Endoscopic', 'VUR', 'Deflux'] },
+
+      { code: 'OP13', title: 'Yang–Monti Ileal Ureteral Substitution', year: 2005, authors: 'M. A. Ghoneim, B. Ali-El-Dein', sectionId: 'II', sectionTitle: 'II. URETER', subsection: 'B. Ureteric Reconstruction / Substitution', tags: ['Reconstruction', 'Yang-Monti', 'Ileal Substitution'] },
+      { code: 'OP18', title: 'Transureteroureterostomy', year: 2005, authors: 'J. M. Barry', sectionId: 'II', sectionTitle: 'II. URETER', subsection: 'B. Ureteric Reconstruction / Substitution', tags: ['Reconstruction', 'TU'] },
+      { code: 'OP22', title: 'Cutaneous Ureterostomy', year: 2005, authors: 'L. Lusuardi, M. Lodde, A. Pycha', sectionId: 'II', sectionTitle: 'II. URETER', subsection: 'B. Ureteric Reconstruction / Substitution', tags: ['Diversion', 'Cutaneous'] },
+      { code: 'OP46', title: 'Surgical Anatomy of the Ureter', year: 2007, authors: 'R. Fröber', sectionId: 'II', sectionTitle: 'II. URETER', subsection: 'C. Ureter — Surgical Anatomy', tags: ['Anatomy', 'Ureter'] },
+
+      // III. BLADDER
+      { code: 'OP07', title: 'Radical Cystectomy', year: 2004, authors: 'J. P. Stein, D. G. Skinner', sectionId: 'III', sectionTitle: 'III. BLADDER', subsection: 'A. Radical Cystectomy', tags: ['Oncology', 'Open', 'Cystectomy'] },
+      { code: 'OP44', title: 'Laparoscopic Radical Cystectomy', year: 2007, authors: 'M. Aron et al.', sectionId: 'III', sectionTitle: 'III. BLADDER', subsection: 'A. Radical Cystectomy', tags: ['Laparoscopic', 'MIS', 'Cystectomy'] },
+      { code: 'OP69', title: 'Robotic Radical Cystectomy — Male', year: 2009, authors: 'N. Buffi et al.', sectionId: 'III', sectionTitle: 'III. BLADDER', subsection: 'A. Radical Cystectomy', tags: ['Robotic', 'MIS', 'Cystectomy', 'Male'] },
+      { code: 'OP70', title: 'Robotic Radical Cystectomy — Female', year: 2009, authors: 'A. Mottrie et al.', sectionId: 'III', sectionTitle: 'III. BLADDER', subsection: 'A. Radical Cystectomy', tags: ['Robotic', 'MIS', 'Cystectomy', 'Female'] },
+      { code: 'OP72', title: 'Radical Retropubic Cystectomy', year: 2009, authors: 'M. A. Traver, E. D. Vaughan, C. R. Porter', sectionId: 'III', sectionTitle: 'III. BLADDER', subsection: 'A. Radical Cystectomy', tags: ['Retropubic', 'Open', 'Cystectomy'] },
+
+      { code: 'OP78', title: 'Transurethral Resection of Bladder Tumours (TURBT)', year: 2010, authors: 'C. Wiesner, W. Jäger, J. W. Thüroff', sectionId: 'III', sectionTitle: 'III. BLADDER', subsection: 'B. Bladder Tumour Surgery', tags: ['Endourology', 'TURBT', 'Oncology'] },
+      { code: 'OP62', title: 'Laparoscopic Transvesical Diverticulectomy', year: 2009, authors: 'V. Pansadoro, A. Pansadoro, P. Emiliozzi', sectionId: 'III', sectionTitle: 'III. BLADDER', subsection: 'C. Bladder Diverticulum', tags: ['Laparoscopic', 'Diverticulum'] },
+      { code: 'OP71', title: 'Primary Closure of Bladder Exstrophy', year: 2009, authors: 'T. M. Phillips, J. P. Gearhart', sectionId: 'III', sectionTitle: 'III. BLADDER', subsection: 'D. Bladder Exstrophy', tags: ['Pediatric', 'Exstrophy', 'Reconstruction'] },
+
+      // IV. URINARY DIVERSION & BLADDER RECONSTRUCTION
+      { code: 'OP01', title: 'Orthotopic Ileal Neobladder', year: 2004, authors: 'U. E. Studer, C. Varol, H. Danuser', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'A. Orthotopic Neobladder', tags: ['Neobladder', 'Studer', 'Diversion'] },
+      { code: 'OP04', title: 'Orthotopic Bladder Substitution in Women', year: 2004, authors: 'M. A. Ghoneim', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'A. Orthotopic Neobladder', tags: ['Female', 'Neobladder', 'Ghoneim'] },
+      { code: 'OP19', title: 'Simplified Orthotopic Ileocaecal Pouch (Mainz Pouch)', year: 2005, authors: 'J. W. Thüroff et al.', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'A. Orthotopic Neobladder', tags: ['Mainz Pouch', 'Diversion'] },
+      { code: 'OP31', title: 'Orthotopic T-Pouch Ileal Neobladder', year: 2006, authors: 'J. P. Stein, D. G. Skinner', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'A. Orthotopic Neobladder', tags: ['T-Pouch', 'Neobladder', 'Skinner'] },
+      { code: 'OP76', title: 'Ileal Neobladder', year: 2010, authors: 'R. E. Hautmann', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'A. Orthotopic Neobladder', tags: ['Hautmann', 'Neobladder'] },
+      { code: 'OP89', title: 'Robotic Neobladder', year: 2011, authors: 'N. P. Wiklund, V. Poulakis', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'A. Orthotopic Neobladder', tags: ['Robotic', 'Neobladder', 'Intracorporeal'] },
+
+      { code: 'OP25', title: 'Colonic Pouch — Mainz Pouch III', year: 2006, authors: 'J. Leissner, M. Fisch, R. Hohenfellner', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'B. Continent Cutaneous Diversion', tags: ['Mainz III', 'Colonic Pouch'] },
+      { code: 'OP34', title: 'Continent Cutaneous Ileal Neobladder with Serous-Lined Extramural Valves', year: 2006, authors: 'H. Abol-Enein, M. A. Ghoneim', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'B. Continent Cutaneous Diversion', tags: ['Continent', 'Cutaneous', 'Ghoneim'] },
+      { code: 'OP39', title: 'Sigma–Rectum Pouch — Mainz Pouch II', year: 2007, authors: 'M. Fisch, R. Hohenfellner', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'B. Continent Cutaneous Diversion', tags: ['Mainz II', 'Rectal Pouch'] },
+      { code: 'OP84', title: 'Mainz Pouch Continent Cutaneous Diversion', year: 2010, authors: 'J. W. Thüroff et al.', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'B. Continent Cutaneous Diversion', tags: ['Mainz Pouch', 'Continent'] },
+      { code: 'OP85', title: 'Charleston Pouch Continent Cutaneous Urinary Diversion', year: 2011, authors: 'N. K. Bissada', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'B. Continent Cutaneous Diversion', tags: ['Charleston Pouch', 'Diversion'] },
+
+      { code: 'OP83', title: 'Robot-Assisted Intracorporeal Ileal Conduit — Marionette Technique', year: 2010, authors: 'K. A. Guru, A. M. Mansour, J. Nyquist', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'C. Ileal Conduit', tags: ['Robotic', 'Conduit', 'Marionette'] },
+      { code: 'OP23', title: 'Intussuscepted Ileal Flap Valve for Revisional Surgery', year: 2005, authors: 'J. W. Thüroff et al.', sectionId: 'IV', sectionTitle: 'IV. URINARY DIVERSION & BLADDER RECONSTRUCTION', subsection: 'D. Revisional Urinary Reconstruction', tags: ['Revisional', 'Flap Valve'] },
+
+      // V. PROSTATE
+      { code: 'OP02', title: 'Radical Perineal Prostatectomy', year: 2004, authors: 'R. Gillitzer et al.', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'A. Radical Prostatectomy', tags: ['Perineal', 'Prostatectomy'] },
+      { code: 'OP08', title: 'Radical Nerve-Sparing Laparoscopic Prostatectomy', year: 2004, authors: 'H. K. Rhee, I. A. Tuerk', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'A. Radical Prostatectomy', tags: ['Laparoscopic', 'Nerve-Sparing'] },
+      { code: 'OP15', title: 'Radical Retropubic Prostatectomy — Apical Preparation and Neurovascular Bundle Dissection', year: 2005, authors: 'W. Horninger et al.', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'A. Radical Prostatectomy', tags: ['Retropubic', 'Open', 'NVB'] },
+      { code: 'OP41', title: 'Vattikuti Institute Robotic Prostatectomy', year: 2007, authors: 'A. Shrivastava, M. Baliga, M. Menon', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'A. Radical Prostatectomy', tags: ['Robotic', 'Vattikuti', 'Mani Menon'] },
+      { code: 'OP52', title: 'Nerve-Sparing Endoscopic Extraperitoneal Radical Prostatectomy', year: 2008, authors: 'J.-U. Stolzenburg et al.', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'A. Radical Prostatectomy', tags: ['Extraperitoneal', 'Endoscopic'] },
+      { code: 'OP67', title: 'Robot-Assisted Nerve-Sparing Prostatectomy', year: 2009, authors: 'R. Gillitzer et al.', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'A. Radical Prostatectomy', tags: ['Robotic', 'Nerve-Sparing'] },
+
+      { code: 'OP33', title: 'Transurethral Resection of the Prostate (TURP)', year: 2006, authors: 'F. May, R. Hartung', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'B. Benign Prostatic Hyperplasia', tags: ['Endourology', 'TURP', 'BPH'] },
+      { code: 'OP49', title: 'Holmium Laser Enucleation of the Prostate (HoLEP)', year: 2008, authors: 'P. Gilling', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'B. Benign Prostatic Hyperplasia', tags: ['Laser', 'HoLEP', 'BPH'] },
+      { code: 'OP58', title: 'Millin Retropubic Prostatectomy', year: 2008, authors: 'J. M. Fitzpatrick', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'B. Benign Prostatic Hyperplasia', tags: ['Open', 'Millin', 'Simple Prostatectomy'] },
+      { code: 'OP88', title: 'Laparoscopic Treatment of BPH', year: 2011, authors: 'A. D. Asimakopoulos et al.', sectionId: 'V', sectionTitle: 'V. PROSTATE', subsection: 'B. Benign Prostatic Hyperplasia', tags: ['Laparoscopic', 'Simple Adenomectomy'] },
+
+      // VI. URETHRA
+      { code: 'OP21', title: 'Anastomotic Urethroplasty', year: 2005, authors: 'A. R. Mundy', sectionId: 'VI', sectionTitle: 'VI. URETHRA', subsection: 'A. Anterior Urethral Stricture', tags: ['Stricture', 'Urethroplasty', 'Anastomotic'] },
+      { code: 'OP43', title: 'Distal Penile Circular Fasciocutaneous Flap Urethroplasty', year: 2007, authors: 'J. Buckley, J. McAninch', sectionId: 'VI', sectionTitle: 'VI. URETHRA', subsection: 'A. Anterior Urethral Stricture', tags: ['McAninch', 'Flap', 'Stricture'] },
+      { code: 'OP53', title: 'Vessel-Sparing Excision and Primary Anastomosis', year: 2008, authors: 'U. Gur, G. H. Jordan', sectionId: 'VI', sectionTitle: 'VI. URETHRA', subsection: 'A. Anterior Urethral Stricture', tags: ['Vessel-Sparing', 'Stricture'] },
+      { code: 'OP93', title: 'Ventral Onlay Oral Mucosal Graft Bulbar Urethroplasty', year: 2011, authors: 'G. Barbagli et al.', sectionId: 'VI', sectionTitle: 'VI. URETHRA', subsection: 'A. Anterior Urethral Stricture', tags: ['Barbagli', 'BMG', 'Oral Mucosa', 'Bulbar'] },
+      { code: 'OP87', title: 'Perineal Urethrostomy', year: 2011, authors: 'J. B. Myers, J. W. McAninch', sectionId: 'VI', sectionTitle: 'VI. URETHRA', subsection: 'B. Urethrostomy', tags: ['Urethrostomy', 'Reconstruction'] },
+      { code: 'OP61', title: 'Prepubic Urethrectomy', year: 2009, authors: 'H. Van Poppel, S. Joniau, L.-A. Groen', sectionId: 'VI', sectionTitle: 'VI. URETHRA', subsection: 'C. Urethral Cancer', tags: ['Oncology', 'Urethrectomy'] },
+      { code: 'OP80', title: 'York–Mason Operation', year: 2010, authors: 'BJUI Operative Series', sectionId: 'VI', sectionTitle: 'VI. URETHRA', subsection: 'D. Rectourethral Fistula', tags: ['York-Mason', 'Fistula', 'Reconstruction'] },
+
+      // VII. PENIS
+      { code: 'OP11', title: 'Single Relaxing Incision for Penile Curvature', year: 2004, authors: 'P. H. Egydio et al.', sectionId: 'VII', sectionTitle: 'VII. PENIS', subsection: 'A. Penile Curvature / Peyronie\'s Disease', tags: ['Peyronie', 'Egydio', 'Curvature'] },
+      { code: 'OP29', title: 'Peyronie\'s Plaque Incision and Grafting', year: 2006, authors: 'W. O. Brant et al.', sectionId: 'VII', sectionTitle: 'VII. PENIS', subsection: 'A. Penile Curvature / Peyronie\'s Disease', tags: ['Peyronie', 'Grafting'] },
+      { code: 'OP26', title: 'Surgical Management of Penile Carcinoma — Primary Lesion', year: 2006, authors: 'K. R. Loughlin', sectionId: 'VII', sectionTitle: 'VII. PENIS', subsection: 'B. Penile Cancer', tags: ['Oncology', 'Penile Cancer'] },
+      { code: 'OP28', title: 'Inguinal Lymphadenectomy for Penile Carcinoma', year: 2006, authors: 'K. R. Loughlin', sectionId: 'VII', sectionTitle: 'VII. PENIS', subsection: 'B. Penile Cancer', tags: ['Lymphadenectomy', 'Inguinal'] },
+      { code: 'OP73', title: 'Glans Resection and Plastic Repair', year: 2010, authors: 'A. Bracka', sectionId: 'VII', sectionTitle: 'VII. PENIS', subsection: 'B. Penile Cancer', tags: ['Glansectomy', 'Bracka', 'Reconstruction'] },
+      { code: 'OP79', title: 'Penile Disassembly', year: 2010, authors: 'M. Mitchell', sectionId: 'VII', sectionTitle: 'VII. PENIS', subsection: 'C. Penile Reconstruction', tags: ['Disassembly', 'Epispadias'] },
+      { code: 'OP37', title: 'Inflatable Penile Prosthesis Implantation', year: 2007, authors: 'P. C. B. Anderson et al.', sectionId: 'VII', sectionTitle: 'VII. PENIS', subsection: 'D. Penile Prosthesis', tags: ['Prosthesis', 'IPP', 'Erectile Dysfunction'] },
+      { code: 'OP42', title: 'Circumcision', year: 2007, authors: 'J. S. Elder', sectionId: 'VII', sectionTitle: 'VII. PENIS', subsection: 'E. Circumcision', tags: ['Circumcision', 'Prepuce'] },
+
+      // VIII. SCROTUM, TESTIS & MALE INFERTILITY
+      { code: 'OP35', title: 'Antegrade Scrotal Sclerotherapy', year: 2006, authors: 'R. Tauber, D. Pfeiffer', sectionId: 'VIII', sectionTitle: 'VIII. SCROTUM, TESTIS & MALE INFERTILITY', subsection: 'A. Varicocele', tags: ['Varicocele', 'Sclerotherapy'] },
+      { code: 'OP68', title: 'Microsurgical Varicocelectomy', year: 2009, authors: 'A. Baazeem, A. Zini', sectionId: 'VIII', sectionTitle: 'VIII. SCROTUM, TESTIS & MALE INFERTILITY', subsection: 'A. Varicocele', tags: ['Microsurgery', 'Varicocele'] },
+      { code: 'OP82', title: 'Laparoscopic Varicocelectomy', year: 2010, authors: 'D. Tu, K. I. Glassberg', sectionId: 'VIII', sectionTitle: 'VIII. SCROTUM, TESTIS & MALE INFERTILITY', subsection: 'A. Varicocele', tags: ['Laparoscopic', 'Varicocele', 'Palomo'] },
+      { code: 'OP90', title: 'Adult Hydrocele and Spermatocele Surgery', year: 2011, authors: 'J. Rioja et al.', sectionId: 'VIII', sectionTitle: 'VIII. SCROTUM, TESTIS & MALE INFERTILITY', subsection: 'B. Hydrocele & Spermatocele', tags: ['Hydrocele', 'Spermatocele'] },
+      { code: 'OP63', title: 'Inguinal Orchidectomy for Testicular Cancer', year: 2009, authors: 'G. Pizzocaro, A. Guarneri', sectionId: 'VIII', sectionTitle: 'VIII. SCROTUM, TESTIS & MALE INFERTILITY', subsection: 'C. Testicular Cancer', tags: ['Oncology', 'Orchidectomy'] },
+      { code: 'OP47', title: 'Laparoscopic Orchiopexy', year: 2007, authors: 'P. Casale, D. A. Canning', sectionId: 'VIII', sectionTitle: 'VIII. SCROTUM, TESTIS & MALE INFERTILITY', subsection: 'D. Undescended Testis', tags: ['Laparoscopic', 'Pediatric', 'Orchiopexy'] },
+      { code: 'OP06', title: 'Vasovasostomy', year: 2004, authors: 'D. Shin, W. W. Chuang, L. I. Lipshultz', sectionId: 'VIII', sectionTitle: 'VIII. SCROTUM, TESTIS & MALE INFERTILITY', subsection: 'E. Male Infertility / Vas Reconstruction', tags: ['Infertility', 'Microsurgery', 'Vasovasostomy'] },
+
+      // IX. PEDIATRIC UROLOGY
+      { code: 'OP14', title: 'Snodgrass Tubularized Incised Plate (TIP) Repair', year: 2005, authors: 'W. T. Snodgrass', sectionId: 'IX', sectionTitle: 'IX. PEDIATRIC UROLOGY', subsection: 'A. Hypospadias', tags: ['Hypospadias', 'TIP', 'Snodgrass'] },
+      { code: 'OP27', title: 'Primary Hypospadias Repair with Buccal Mucosa', year: 2006, authors: 'R. Stein et al.', sectionId: 'IX', sectionTitle: 'IX. PEDIATRIC UROLOGY', subsection: 'A. Hypospadias', tags: ['Hypospadias', 'Buccal Mucosa'] },
+      { code: 'OP51', title: 'Anterior Detrusor Flap Repair', year: 2008, authors: 'E. A. Tanagho', sectionId: 'IX', sectionTitle: 'IX. PEDIATRIC UROLOGY', subsection: 'C. Urogenital Sinus', tags: ['Pediatric', 'Flap', 'Tanagho'] },
+      { code: 'OP59', title: 'Urogenital Mobilization for Urogenital Sinus Repair', year: 2008, authors: 'R. C. Rink, M. P. Cain', sectionId: 'IX', sectionTitle: 'IX. PEDIATRIC UROLOGY', subsection: 'C. Urogenital Sinus', tags: ['Sinus', 'Mobilization', 'Pediatric'] },
+      { code: 'OP45', title: 'Communicating Hydrocele/Hernia Repair', year: 2007, authors: 'B. A. Kogan', sectionId: 'IX', sectionTitle: 'IX. PEDIATRIC UROLOGY', subsection: 'D. Pediatric Hydrocele / Hernia', tags: ['Pediatric', 'Hernia', 'Hydrocele'] },
+
+      // X. STONE SURGERY & ENDOUROLOGY
+      { code: 'OP30', title: 'Ureterorenoscopy', year: 2006, authors: 'C. Q. Le, J. W. Segura', sectionId: 'X', sectionTitle: 'X. STONE SURGERY & ENDOUROLOGY', subsection: 'A. Ureteroscopy', tags: ['Endourology', 'URS', 'Stone'] },
+      { code: 'OP91', title: 'Flexible Ureterorenoscopy', year: 2011, authors: 'M. R. Desai, A. Ganpule', sectionId: 'X', sectionTitle: 'X. STONE SURGERY & ENDOUROLOGY', subsection: 'A. Ureteroscopy', tags: ['RIRS', 'f-URS', 'Laser', 'Stone'] },
+      { code: 'OP36', title: 'Percutaneous Nephrolithotomy (PCNL) — Mannheim Technique', year: 2007, authors: 'T. Knoll, M. S. Michel, P. Alken', sectionId: 'X', sectionTitle: 'X. STONE SURGERY & ENDOUROLOGY', subsection: 'B. Percutaneous Stone Surgery', tags: ['PCNL', 'Stone', 'Mannheim'] },
+      { code: 'OP81', title: 'Open Staghorn Stone Surgery', year: 2010, authors: 'H. Riedmiller, M. Spahn', sectionId: 'X', sectionTitle: 'X. STONE SURGERY & ENDOUROLOGY', subsection: 'C. Open Stone Surgery', tags: ['Open', 'Staghorn', 'Anatrophic'] },
+
+      // XI. FEMALE UROLOGY & PELVIC FLOOR
+      { code: 'OP12', title: 'Vesicovaginal Fistula Repair', year: 2005, authors: 'C. Chapple, R. Turner Warwick', sectionId: 'XI', sectionTitle: 'XI. FEMALE UROLOGY & PELVIC FLOOR', subsection: 'A. Vesicovaginal Fistula', tags: ['VVF', 'Fistula', 'Female'] },
+      { code: 'OP75', title: 'Complex Vesicovaginal Fistula Repair with Rotational Bladder Flap ± Gracilis Flap', year: 2010, authors: 'V. Q. Tran et al.', sectionId: 'XI', sectionTitle: 'XI. FEMALE UROLOGY & PELVIC FLOOR', subsection: 'A. Vesicovaginal Fistula', tags: ['VVF', 'Gracilis', 'Flap'] },
+      { code: 'OP20', title: 'Cystocele Repair', year: 2005, authors: 'D. Y. Deng et al.', sectionId: 'XI', sectionTitle: 'XI. FEMALE UROLOGY & PELVIC FLOOR', subsection: 'B. Cystocele / Pelvic Organ Prolapse', tags: ['Prolapse', 'Cystocele', 'Female'] },
+      { code: 'OP24', title: 'Transobturator Management of Cystocele', year: 2006, authors: 'P. Palma et al.', sectionId: 'XI', sectionTitle: 'XI. FEMALE UROLOGY & PELVIC FLOOR', subsection: 'B. Cystocele / Pelvic Organ Prolapse', tags: ['Mesh', 'Transobturator', 'Cystocele'] },
+      { code: 'OP86', title: 'Laparoscopic Sacrocolpopexy', year: 2011, authors: 'R. Gaston, A. Ramsden', sectionId: 'XI', sectionTitle: 'XI. FEMALE UROLOGY & PELVIC FLOOR', subsection: 'B. Cystocele / Pelvic Organ Prolapse', tags: ['Laparoscopic', 'Sacrocolpopexy', 'Prolapse'] },
+
+      // XII. FUNCTIONAL & RECONSTRUCTIVE UROLOGY
+      { code: 'OP57', title: 'Artificial Genitourinary Sphincter', year: 2008, authors: 'J. T. Stoffel, D. M. Barrett', sectionId: 'XII', sectionTitle: 'XII. FUNCTIONAL & RECONSTRUCTIVE UROLOGY', subsection: 'A. Urinary Incontinence', tags: ['AUS', 'Sphincter', 'Incontinence'] },
+      { code: 'OP60', title: 'T-Shunt ± Tunnelling for Prolonged Ischaemic Priapism', year: 2008, authors: 'M. M. Garcia, A. W. Shindel, T. F. Lue', sectionId: 'XII', sectionTitle: 'XII. FUNCTIONAL & RECONSTRUCTIVE UROLOGY', subsection: 'B. Priapism', tags: ['Priapism', 'T-Shunt', 'Lue'] },
+
+      // XIII. LYMPH NODE & RETROPERITONEAL SURGERY
+      { code: 'OP10', title: 'Modified Retroperitoneal Lymphadenectomy', year: 2004, authors: 'R. S. Foster', sectionId: 'XIII', sectionTitle: 'XIII. LYMPH NODE & RETROPERITONEAL SURGERY', subsection: 'A. Retroperitoneal Lymph Node Dissection', tags: ['RPLND', 'Testis Cancer', 'Retroperitoneal'] },
+      { code: 'OP48', title: 'Laparoscopic Retroperitoneal Lymph Node Dissection', year: 2007, authors: 'J.-B. Lattouf et al.', sectionId: 'XIII', sectionTitle: 'XIII. LYMPH NODE & RETROPERITONEAL SURGERY', subsection: 'A. Retroperitoneal Lymph Node Dissection', tags: ['L-RPLND', 'Laparoscopic'] },
+      { code: 'OP66', title: 'Laparoscopic Lymphocelectomy', year: 2009, authors: 'A. Treiyer et al.', sectionId: 'XIII', sectionTitle: 'XIII. LYMPH NODE & RETROPERITONEAL SURGERY', subsection: 'B. Lymphocele', tags: ['Lymphocele', 'Laparoscopic'] },
+
+      // XIV. GENERAL / NON-UROLOGICAL PROCEDURE
+      { code: 'OP74', title: 'Shouldice Natural Tissue Repair for Inguinal Hernia', year: 2010, authors: 'E. B. Shouldice', sectionId: 'XIV', sectionTitle: 'XIV. GENERAL / NON-UROLOGICAL PROCEDURE', subsection: 'A. Inguinal Hernia', tags: ['Hernia', 'Shouldice', 'General Surgery'] }
+    ];
+
+    // Reactive State
+    let currentTab = 'anatomical';
+    let searchQuery = '';
+    let filterMISOnly = false;
+    let savedBookmarks = new Set();
+    let collapsedSections = new Set();
+
+    // DOM Reference Cache
+    const anatomicalContainer = document.getElementById('anatomical-view');
+    const quickListContainer = document.getElementById('quick-list-container');
+    const favoritesContainer = document.getElementById('favorites-list-container');
+    const quickIndexView = document.getElementById('quick-index-view');
+    const favoritesView = document.getElementById('favorites-view');
+    const noResults = document.getElementById('no-results');
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search');
+    const savedCountBadge = document.getElementById('saved-count');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+    const filterBanner = document.getElementById('filter-banner');
+    const filterText = document.getElementById('filter-text');
+
+    // Initialization
+    function init() {
+      loadSavedBookmarks();
+      renderAll();
+      setupEventListeners();
+      lucide.createIcons();
+    }
+
+    function loadSavedBookmarks() {
+      try {
+        const stored = window.__inMemoryBookmarks || [];
+        savedBookmarks = new Set(stored);
+      } catch (e) {
+        savedBookmarks = new Set();
+      }
+      updateSavedCount();
+    }
+
+    function toggleBookmark(opCode) {
+      if (savedBookmarks.has(opCode)) {
+        savedBookmarks.delete(opCode);
+        showToast(`Removed ${opCode} from saved`);
+      } else {
+        savedBookmarks.add(opCode);
+        showToast(`Saved ${opCode} to favorites!`);
+      }
+      window.__inMemoryBookmarks = Array.from(savedBookmarks);
+      updateSavedCount();
+      renderAll();
+    }
+
+    function updateSavedCount() {
+      savedCountBadge.textContent = savedBookmarks.size;
+    }
+
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function getFilteredData() {
+      return masterOperations.filter(item => {
+        const q = searchQuery.toLowerCase().trim();
+        const matchesSearch = !q || 
+          item.code.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.authors.toLowerCase().includes(q) ||
+          item.sectionTitle.toLowerCase().includes(q) ||
+          item.subsection.toLowerCase().includes(q) ||
+          item.tags.some(t => t.toLowerCase().includes(q)) ||
+          item.year.toString().includes(q);
+
+        const isMIS = item.title.toLowerCase().includes('laparoscopic') ||
+                      item.title.toLowerCase().includes('robotic') ||
+                      item.title.toLowerCase().includes('endoscopic') ||
+                      item.tags.some(t => ['Robotic', 'Laparoscopic', 'Endoscopic', 'MIS'].includes(t));
+
+        const matchesMIS = !filterMISOnly || isMIS;
+        return matchesSearch && matchesMIS;
+      });
+    }
+
+    function renderAnatomicalView(items) {
+      anatomicalContainer.innerHTML = '';
+      if (items.length === 0) return;
+
+      const sectionsMap = new Map();
+      items.forEach(item => {
+        if (!sectionsMap.has(item.sectionTitle)) {
+          sectionsMap.set(item.sectionTitle, new Map());
+        }
+        const subMap = sectionsMap.get(item.sectionTitle);
+        if (!subMap.has(item.subsection)) {
+          subMap.set(item.subsection, []);
+        }
+        subMap.get(item.subsection).push(item);
+      });
+
+      sectionsMap.forEach((subsections, sectionTitle) => {
+        const isCollapsed = collapsedSections.has(sectionTitle);
+        const sectionCard = document.createElement('div');
+        sectionCard.className = 'bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition-all shadow-sm';
+
+        const header = document.createElement('div');
+        header.className = 'px-4 py-3 bg-slate-850 border-b border-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-800/40 select-none';
+        
+        let totalOps = 0;
+        subsections.forEach(ops => totalOps += ops.length);
+
+        header.innerHTML = `
+          <div class="flex items-center space-x-2.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
+            <h2 class="text-xs sm:text-sm font-extrabold text-slate-100 tracking-tight truncate">${sectionTitle}</h2>
+          </div>
+          <div class="flex items-center space-x-2 shrink-0">
+            <span class="text-[11px] font-semibold text-slate-400 bg-slate-950 px-2 py-0.5 rounded-full border border-slate-800">${totalOps}</span>
+            <i data-lucide="${isCollapsed ? 'chevron-down' : 'chevron-up'}" class="w-4 h-4 text-slate-400"></i>
+          </div>
+        `;
+
+        header.addEventListener('click', () => {
+          if (collapsedSections.has(sectionTitle)) {
+            collapsedSections.delete(sectionTitle);
+          } else {
+            collapsedSections.add(sectionTitle);
+          }
+          renderAnatomicalView(getFilteredData());
+          lucide.createIcons();
+        });
+
+        sectionCard.appendChild(header);
+
+        if (!isCollapsed) {
+          const body = document.createElement('div');
+          body.className = 'p-3 space-y-4';
+
+          subsections.forEach((ops, subTitle) => {
+            const subBlock = document.createElement('div');
+            subBlock.className = 'space-y-2';
+
+            subBlock.innerHTML = `
+              <div class="flex items-center space-x-2 px-1">
+                <span class="text-xs font-bold text-sky-400 tracking-wide">${subTitle}</span>
+                <div class="h-px bg-slate-800 flex-1"></div>
+              </div>
+            `;
+
+            const opGrid = document.createElement('div');
+            opGrid.className = 'space-y-2';
+
+            ops.forEach(op => {
+              opGrid.appendChild(createOpCard(op));
+            });
+
+            subBlock.appendChild(opGrid);
+            body.appendChild(subBlock);
+          });
+
+          sectionCard.appendChild(body);
+        }
+
+        anatomicalContainer.appendChild(sectionCard);
+      });
+    }
+
+    function renderQuickIndex(items) {
+      quickListContainer.innerHTML = '';
+      
+      const sorted = [...items].sort((a, b) => {
+        const numA = parseInt(a.code.replace('OP', ''), 10);
+        const numB = parseInt(b.code.replace('OP', ''), 10);
+        return numA - numB;
+      });
+
+      sorted.forEach(op => {
+        const isSaved = savedBookmarks.has(op.code);
+        const el = document.createElement('div');
+        el.className = 'p-3 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-500/40 transition flex items-start justify-between gap-3 group';
+        
+        el.innerHTML = `
+          <div class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer" onclick="openDetailsModal('${op.code}')">
+            <span class="font-mono text-xs font-black px-2 py-1 rounded-lg bg-sky-950 text-sky-400 border border-sky-800 shrink-0">${op.code}</span>
+            <div class="min-w-0">
+              <h4 class="text-xs font-bold text-slate-200 group-hover:text-sky-300 transition truncate">${op.title}</h4>
+              <p class="text-[11px] text-slate-400 truncate mt-0.5">${op.authors}</p>
+              <div class="flex items-center gap-2 mt-1 text-[10px] text-slate-500 font-medium">
+                <span>${op.year}</span>
+                <span>•</span>
+                <span class="truncate">${op.sectionTitle.split('. ')[1] || op.sectionTitle}</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="event.stopPropagation(); toggleBookmark('${op.code}')" class="p-1.5 rounded-xl text-slate-400 hover:text-amber-400 transition shrink-0 ${isSaved ? 'text-amber-400' : ''}">
+            <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
+          </button>
+        `;
+        quickListContainer.appendChild(el);
+      });
+    }
+
+    function renderFavoritesView() {
+      favoritesContainer.innerHTML = '';
+      const savedItems = masterOperations.filter(d => savedBookmarks.has(d.code));
+
+      if (savedItems.length === 0) {
+        favoritesContainer.innerHTML = `
+          <div class="text-center py-16 px-4 rounded-3xl bg-slate-900/60 border border-slate-800 text-slate-400 space-y-2.5">
+            <div class="w-12 h-12 rounded-2xl bg-slate-950 border border-slate-800 text-slate-500 flex items-center justify-center mx-auto">
+              <i data-lucide="bookmark" class="w-6 h-6 opacity-60"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-300">No Saved Procedures Yet</p>
+            <p class="text-[11px] text-slate-500 max-w-xs mx-auto">Tap the bookmark icon on any surgery card to keep it handy for quick reference in theatre.</p>
+          </div>
+        `;
+        return;
+      }
+
+      savedItems.forEach(op => {
+        favoritesContainer.appendChild(createOpCard(op));
+      });
+    }
+
+    function createOpCard(op) {
+      const isSaved = savedBookmarks.has(op.code);
+      const isMIS = op.title.toLowerCase().includes('laparoscopic') ||
+                    op.title.toLowerCase().includes('robotic') ||
+                    op.title.toLowerCase().includes('endoscopic') ||
+                    op.tags.some(t => ['Robotic', 'Laparoscopic', 'Endoscopic', 'MIS'].includes(t));
+
+      const card = document.createElement('div');
+      card.className = 'p-3 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-slate-700 transition flex items-start justify-between gap-3 group relative overflow-hidden';
+
+      card.innerHTML = `
+        <div class="space-y-1.5 flex-1 min-w-0 cursor-pointer" onclick="openDetailsModal('${op.code}')">
+          <div class="flex items-center flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] font-black px-1.5 py-0.5 rounded-md bg-sky-950 text-sky-400 border border-sky-800/80">${op.code}</span>
+            <span class="text-[11px] font-semibold text-slate-400 px-1.5 py-0.5 rounded-md bg-slate-900 border border-slate-800">${op.year}</span>
+            ${isMIS ? '<span class="text-[10px] font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-800/70 px-1.5 py-0.5 rounded-md">MIS / Robotic</span>' : ''}
+          </div>
+
+          <h3 class="text-xs sm:text-sm font-bold text-slate-100 group-hover:text-sky-300 transition leading-snug">
+            ${op.title}
+          </h3>
+
+          <p class="text-[11px] text-slate-400 flex items-center gap-1.5 truncate">
+            <i data-lucide="user" class="w-3 h-3 text-slate-500 shrink-0"></i>
+            <span class="truncate">${op.authors}</span>
+          </p>
+        </div>
+
+        <div class="flex items-center space-x-1 shrink-0 pt-0.5">
+          <button onclick="event.stopPropagation(); copyCitation('${op.code}')" class="p-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-850 transition" title="Copy Citation">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+          <button onclick="event.stopPropagation(); toggleBookmark('${op.code}')" class="p-2 rounded-xl transition ${isSaved ? 'text-amber-400 hover:text-amber-300' : 'text-slate-400 hover:text-amber-400 hover:bg-slate-850'}" title="Save Bookmark">
+            <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderAll() {
+      const items = getFilteredData();
+
+      if (items.length === 0 && currentTab !== 'favorites') {
+        noResults.classList.remove('hidden');
+        anatomicalContainer.classList.add('hidden');
+        quickListContainer.classList.add('hidden');
+      } else {
+        noResults.classList.add('hidden');
+      }
+
+      if (currentTab === 'anatomical') {
+        anatomicalContainer.classList.remove('hidden');
+        quickIndexView.classList.add('hidden');
+        favoritesView.classList.add('hidden');
+        renderAnatomicalView(items);
+      } else if (currentTab === 'quick') {
+        anatomicalContainer.classList.add('hidden');
+        quickIndexView.classList.remove('hidden');
+        favoritesView.classList.add('hidden');
+        renderQuickIndex(items);
+      } else if (currentTab === 'favorites') {
+        anatomicalContainer.classList.add('hidden');
+        quickIndexView.classList.add('hidden');
+        favoritesView.classList.remove('hidden');
+        renderFavoritesView();
+      }
+
+      if (searchQuery || filterMISOnly) {
+        filterBanner.classList.remove('hidden');
+        filterBanner.classList.add('flex');
+        const count = items.length;
+        filterText.textContent = `Showing ${count} procedure${count === 1 ? '' : 's'} ${searchQuery ? `matching "${searchQuery}"` : ''} ${filterMISOnly ? '(MIS Only)' : ''}`;
+      } else {
+        filterBanner.classList.add('hidden');
+        filterBanner.classList.remove('flex');
+      }
+
+      lucide.createIcons();
+    }
+
+    window.openDetailsModal = function(code) {
+      const item = masterOperations.find(d => d.code === code);
+      if (!item) return;
+
+      document.getElementById('modal-op-code').textContent = item.code;
+      document.getElementById('modal-year').textContent = `Published: ${item.year}`;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-authors').textContent = item.authors;
+      document.getElementById('modal-category').textContent = `${item.sectionTitle} → ${item.subsection}`;
+
+      const searchUrl = `https://scholar.google.com/scholar?q=${encodeURIComponent('BJUI Surgery Illustrated ' + item.title + ' ' + item.code)}`;
+      document.getElementById('modal-search-link').href = searchUrl;
+
+      document.getElementById('modal-copy-btn').onclick = () => copyCitation(item.code);
+      document.getElementById('op-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('op-modal').classList.add('hidden');
+    }
+
+    window.copyCitation = function(code) {
+      const item = masterOperations.find(d => d.code === code);
+      if (!item) return;
+
+      const citationText = `${item.title} — ${item.code} | ${item.year}\nAuthors: ${item.authors}\nBJUI Surgery Illustrated Master Index`;
+      
+      const textArea = document.createElement("textarea");
+      textArea.value = citationText;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${item.code} citation!`);
+      } catch (err) {
+        showToast(`Could not copy citation`);
+      }
+      document.body.removeChild(textArea);
+    };
+
+    window.clearSearchFilter = function() {
+      searchInput.value = '';
+      searchQuery = '';
+      filterMISOnly = false;
+      clearSearchBtn.classList.add('hidden');
+      updateMISButtonState();
+      renderAll();
+    }
+
+    function updateMISButtonState() {
+      const btn = document.getElementById('filter-robot-lap');
+      if (filterMISOnly) {
+        btn.classList.add('bg-emerald-950', 'border-emerald-500', 'text-emerald-300');
+        btn.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-300');
+      } else {
+        btn.classList.remove('bg-emerald-950', 'border-emerald-500', 'text-emerald-300');
+        btn.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-300');
+      }
+    }
+
+    function setupEventListeners() {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        if (searchQuery) {
+          clearSearchBtn.classList.remove('hidden');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+        }
+        renderAll();
+      });
+
+      clearSearchBtn.addEventListener('click', clearSearchFilter);
+      document.getElementById('reset-filter-btn').addEventListener('click', clearSearchFilter);
+
+      const tabAnatomical = document.getElementById('tab-anatomical');
+      const tabQuick = document.getElementById('tab-quick');
+      const tabFavorites = document.getElementById('tab-favorites');
+
+      function setTab(tab) {
+        currentTab = tab;
+        [tabAnatomical, tabQuick, tabFavorites].forEach(btn => {
+          btn.classList.remove('bg-sky-600', 'text-white', 'shadow');
+          btn.classList.add('text-slate-400');
+        });
+
+        if (tab === 'anatomical') {
+          tabAnatomical.classList.add('bg-sky-600', 'text-white', 'shadow');
+          tabAnatomical.classList.remove('text-slate-400');
+        } else if (tab === 'quick') {
+          tabQuick.classList.add('bg-sky-600', 'text-white', 'shadow');
+          tabQuick.classList.remove('text-slate-400');
+        } else if (tab === 'favorites') {
+          tabFavorites.classList.add('bg-sky-600', 'text-white', 'shadow');
+          tabFavorites.classList.remove('text-slate-400');
+        }
+        renderAll();
+      }
+
+      tabAnatomical.addEventListener('click', () => setTab('anatomical'));
+      tabQuick.addEventListener('click', () => setTab('quick'));
+      tabFavorites.addEventListener('click', () => setTab('favorites'));
+
+      document.getElementById('filter-robot-lap').addEventListener('click', () => {
+        filterMISOnly = !filterMISOnly;
+        updateMISButtonState();
+        renderAll();
+      });
+
+      let allExpanded = true;
+      document.getElementById('expand-all-btn').addEventListener('click', () => {
+        allExpanded = !allExpanded;
+        if (allExpanded) {
+          collapsedSections.clear();
+        } else {
+          masterOperations.forEach(item => collapsedSections.add(item.sectionTitle));
+        }
+        renderAll();
+      });
+
+      const statsPanel = document.getElementById('stats-panel');
+      document.getElementById('quick-stats-btn').addEventListener('click', () => {
+        statsPanel.classList.toggle('hidden');
+      });
+      document.getElementById('close-stats').addEventListener('click', () => {
+        statsPanel.classList.add('hidden');
+      });
+
+      document.getElementById('clear-all-favs').addEventListener('click', () => {
+        savedBookmarks.clear();
+        window.__inMemoryBookmarks = [];
+        updateSavedCount();
+        renderFavoritesView();
+        showToast('Cleared all saved bookmarks');
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('op-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'op-modal') closeModal();
+      });
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+          scrollToTopBtn.classList.add('opacity-100');
+        } else {
+          scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+          scrollToTopBtn.classList.remove('opacity-100');
+        }
+      });
+
+      scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const themeToggle = document.getElementById('theme-toggle');
+      let isDark = true;
+      themeToggle.addEventListener('click', () => {
+        isDark = !isDark;
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          document.body.className = 'bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-sky-500 selection:text-white transition-colors duration-200';
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.body.className = 'bg-slate-100 text-slate-900 min-h-screen font-sans antialiased selection:bg-sky-500 selection:text-white transition-colors duration-200';
+        }
+        showToast(isDark ? 'Dark Theme' : 'Light Theme');
+      });
+    }
+
+    // Launch Application
+    window.onload = init;
+  </script>
+</body>
+</html>
