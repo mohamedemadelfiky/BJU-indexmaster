@@ -1,0 +1,754 @@
+[
+  {
+    "id": "OP03",
+    "title": "Cone/Wedge Resection of Renal Cell Carcinoma",
+    "year": 2004,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Tumours",
+    "file": "BJU04791.x.pdf"
+  },
+  {
+    "id": "OP16",
+    "title": "Posterior Lumbotomy",
+    "year": 2005,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal exposure",
+    "file": "BJU05483.x.pdf"
+  },
+  {
+    "id": "OP17",
+    "title": "Tumour Nephrectomy with Vena Cava Thrombus",
+    "year": 2005,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Tumours",
+    "file": "BJU05496.x.pdf"
+  },
+  {
+    "id": "OP40",
+    "title": "Laparoscopic Partial Nephrectomy",
+    "year": 2007,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Tumours",
+    "file": "BJU06809.x.pdf"
+  },
+  {
+    "id": "OP56",
+    "title": "Hand-Assisted Radical Laparoscopic Nephrectomy",
+    "year": 2008,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Tumours",
+    "file": "BJU07810.x.pdf"
+  },
+  {
+    "id": "OP65",
+    "title": "Robotic-Assisted Partial Nephrectomy",
+    "year": 2009,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Tumours",
+    "file": "BJU08584.x.pdf"
+  },
+  {
+    "id": "OP92",
+    "title": "Zero-Ischaemia Robotic and Laparoscopic Partial Nephrectomy",
+    "year": 2011,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Tumours",
+    "file": "BJU10564.pdf"
+  },
+  {
+    "id": "OP05",
+    "title": "Anderson–Hynes Pyeloplasty",
+    "year": 2004,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Reconstruction / UPJ Obstruction",
+    "file": "BJU04878.x.pdf"
+  },
+  {
+    "id": "OP50",
+    "title": "Open Ureterocalycostomy",
+    "year": 2008,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Reconstruction / UPJ Obstruction",
+    "file": "BJU07411.x.pdf"
+  },
+  {
+    "id": "OP55",
+    "title": "Robotically Assisted Laparoscopic Pyeloplasty",
+    "year": 2008,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Reconstruction / UPJ Obstruction",
+    "file": "BJU07711.x.pdf"
+  },
+  {
+    "id": "OP38",
+    "title": "Renal Transplant Recipient Surgery",
+    "year": 2007,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Transplantation",
+    "file": "BJU06785.x.pdf"
+  },
+  {
+    "id": "OP64",
+    "title": "Laparoscopic Right Donor Nephrectomy",
+    "year": 2009,
+    "section": "I. KIDNEY & RENAL SURGERY",
+    "sub": "Renal Transplantation",
+    "file": "BJU08511.x.pdf"
+  },
+  {
+    "id": "OP09",
+    "title": "Cohen Ureteric Reimplantation",
+    "year": 2004,
+    "section": "II. URETER",
+    "sub": "Ureteric Reimplantation / Anti-Reflux Surgery",
+    "file": "BJU05083.x.pdf"
+  },
+  {
+    "id": "OP32",
+    "title": "Politano–Leadbetter Ureteric Reimplantation",
+    "year": 2006,
+    "section": "II. URETER",
+    "sub": "Ureteric Reimplantation / Anti-Reflux Surgery",
+    "file": "BJU06407.x.pdf"
+  },
+  {
+    "id": "OP54",
+    "title": "Lich–Gregoir Extravesical Ureteric Reimplantation",
+    "year": 2008,
+    "section": "II. URETER",
+    "sub": "Ureteric Reimplantation / Anti-Reflux Surgery",
+    "file": "BJU07683.x.pdf"
+  },
+  {
+    "id": "OP77",
+    "title": "Endoscopic Treatment of Vesicoureteral Reflux",
+    "year": 2010,
+    "section": "II. URETER",
+    "sub": "Ureteric Reimplantation / Anti-Reflux Surgery",
+    "file": "BJU09325.x.pdf"
+  },
+  {
+    "id": "OP13",
+    "title": "Yang–Monti Ileal Ureteral Substitution",
+    "year": 2005,
+    "section": "II. URETER",
+    "sub": "Ureteric Reconstruction / Substitution",
+    "file": "BJU05369.x.pdf"
+  },
+  {
+    "id": "OP18",
+    "title": "Transureteroureterostomy",
+    "year": 2005,
+    "section": "II. URETER",
+    "sub": "Ureteric Reconstruction / Substitution",
+    "file": "BJU05552.x.pdf"
+  },
+  {
+    "id": "OP22",
+    "title": "Cutaneous Ureterostomy",
+    "year": 2005,
+    "section": "II. URETER",
+    "sub": "Ureteric Reconstruction / Substitution",
+    "file": "BJU05837.x.pdf"
+  },
+  {
+    "id": "OP46",
+    "title": "Surgical Anatomy of the Ureter",
+    "year": 2007,
+    "section": "II. URETER",
+    "sub": "Ureter — Surgical Anatomy",
+    "file": "BJU07207.x.pdf"
+  },
+  {
+    "id": "OP07",
+    "title": "Radical Cystectomy",
+    "year": 2004,
+    "section": "III. BLADDER",
+    "sub": "Radical Cystectomy",
+    "file": "BJU04981.x.pdf"
+  },
+  {
+    "id": "OP44",
+    "title": "Laparoscopic Radical Cystectomy",
+    "year": 2007,
+    "section": "III. BLADDER",
+    "sub": "Radical Cystectomy",
+    "file": "BJU07062.x.pdf"
+  },
+  {
+    "id": "OP69",
+    "title": "Robotic Radical Cystectomy — Male",
+    "year": 2009,
+    "section": "III. BLADDER",
+    "sub": "Radical Cystectomy",
+    "file": "BJU08783.x.pdf"
+  },
+  {
+    "id": "OP70",
+    "title": "Robotic Radical Cystectomy — Female",
+    "year": 2009,
+    "section": "III. BLADDER",
+    "sub": "Radical Cystectomy",
+    "file": "BJU08877.x.pdf"
+  },
+  {
+    "id": "OP72",
+    "title": "Radical Retropubic Cystectomy",
+    "year": 2009,
+    "section": "III. BLADDER",
+    "sub": "Radical Cystectomy",
+    "file": "BJU09043.x.pdf"
+  },
+  {
+    "id": "OP78",
+    "title": "Transurethral Resection of Bladder Tumours (TURBT)",
+    "year": 2010,
+    "section": "III. BLADDER",
+    "sub": "Bladder Tumour Surgery",
+    "file": "BJU09387.x.pdf"
+  },
+  {
+    "id": "OP62",
+    "title": "Laparoscopic Transvesical Diverticulectomy",
+    "year": 2009,
+    "section": "III. BLADDER",
+    "sub": "Bladder Diverticulum",
+    "file": "BJU08388.x.pdf"
+  },
+  {
+    "id": "OP71",
+    "title": "Primary Closure of Bladder Exstrophy",
+    "year": 2009,
+    "section": "III. BLADDER",
+    "sub": "Bladder Exstrophy",
+    "file": "BJU08882.x.pdf"
+  },
+  {
+    "id": "OP01",
+    "title": "Orthotopic Ileal Neobladder",
+    "year": 2004,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Orthotopic Neobladder",
+    "file": "BJU04641.x.pdf"
+  },
+  {
+    "id": "OP04",
+    "title": "Orthotopic Bladder Substitution in Women",
+    "year": 2004,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Orthotopic Neobladder",
+    "file": "BJU04824.x.pdf"
+  },
+  {
+    "id": "OP19",
+    "title": "Simplified Orthotopic Ileocaecal Pouch (Mainz Pouch)",
+    "year": 2005,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Orthotopic Neobladder",
+    "file": "BJU05605.x.pdf"
+  },
+  {
+    "id": "OP31",
+    "title": "Orthotopic T-Pouch Ileal Neobladder",
+    "year": 2006,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Orthotopic Neobladder",
+    "file": "BJU06383.x.pdf"
+  },
+  {
+    "id": "OP76",
+    "title": "Ileal Neobladder",
+    "year": 2010,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Orthotopic Neobladder",
+    "file": "BJU09283.x.pdf"
+  },
+  {
+    "id": "OP89",
+    "title": "Robotic Neobladder",
+    "year": 2011,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Orthotopic Neobladder",
+    "file": "BJU10307.pdf"
+  },
+  {
+    "id": "OP25",
+    "title": "Colonic Pouch — Mainz Pouch III",
+    "year": 2006,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Continent colonic diversion",
+    "file": "BJU06052.x.pdf"
+  },
+  {
+    "id": "OP34",
+    "title": "Continent Cutaneous Ileal Neobladder with Serous-Lined Extramural Valves",
+    "year": 2006,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Continent cutaneous diversion",
+    "file": "BJU06467.x.pdf"
+  },
+  {
+    "id": "OP39",
+    "title": "Sigma–Rectum Pouch — Mainz Pouch II",
+    "year": 2007,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Continent rectosigmoid diversion",
+    "file": "BJU06810.x.pdf"
+  },
+  {
+    "id": "OP84",
+    "title": "Mainz Pouch Continent Cutaneous Diversion",
+    "year": 2010,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Continent cutaneous diversion",
+    "file": "BJU09773.x.pdf"
+  },
+  {
+    "id": "OP85",
+    "title": "Charleston Pouch Continent Cutaneous Urinary Diversion",
+    "year": 2011,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Continent cutaneous diversion",
+    "file": "BJU09873.pdf"
+  },
+  {
+    "id": "OP83",
+    "title": "Robot-Assisted Intracorporeal Ileal Conduit — Marionette Technique",
+    "year": 2010,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Ileal Conduit",
+    "file": "BJU09772.x.pdf"
+  },
+  {
+    "id": "OP23",
+    "title": "Intussuscepted Ileal Flap Valve for Revisional Surgery",
+    "year": 2005,
+    "section": "IV. URINARY DIVERSION & BLADDER RECONSTRUCTION",
+    "sub": "Revisional Urinary Reconstruction",
+    "file": "BJU05948.x.pdf"
+  },
+  {
+    "id": "OP02",
+    "title": "Radical Perineal Prostatectomy",
+    "year": 2004,
+    "section": "V. PROSTATE",
+    "sub": "Radical Prostatectomy",
+    "file": "BJU04666.x.pdf"
+  },
+  {
+    "id": "OP08",
+    "title": "Radical Nerve-Sparing Laparoscopic Prostatectomy",
+    "year": 2004,
+    "section": "V. PROSTATE",
+    "sub": "Radical Prostatectomy",
+    "file": "BJU05026.x.pdf"
+  },
+  {
+    "id": "OP15",
+    "title": "Radical Retropubic Prostatectomy — Apical Preparation and Neurovascular Bundle Dissection",
+    "year": 2005,
+    "section": "V. PROSTATE",
+    "sub": "Radical Prostatectomy",
+    "file": "BJU05437.x.pdf"
+  },
+  {
+    "id": "OP41",
+    "title": "Vattikuti Institute Robotic Prostatectomy",
+    "year": 2007,
+    "section": "V. PROSTATE",
+    "sub": "Radical Prostatectomy",
+    "file": "BJU06878.x.pdf"
+  },
+  {
+    "id": "OP52",
+    "title": "Nerve-Sparing Endoscopic Extraperitoneal Radical Prostatectomy",
+    "year": 2008,
+    "section": "V. PROSTATE",
+    "sub": "Radical Prostatectomy",
+    "file": "BJU07544.x.pdf"
+  },
+  {
+    "id": "OP67",
+    "title": "Robot-Assisted Nerve-Sparing Prostatectomy",
+    "year": 2009,
+    "section": "V. PROSTATE",
+    "sub": "Radical Prostatectomy",
+    "file": "BJU08723.x.pdf"
+  },
+  {
+    "id": "OP33",
+    "title": "Transurethral Resection of the Prostate (TURP)",
+    "year": 2006,
+    "section": "V. PROSTATE",
+    "sub": "Benign Prostatic Hyperplasia",
+    "file": "BJU06474.x.pdf"
+  },
+  {
+    "id": "OP49",
+    "title": "Holmium Laser Enucleation of the Prostate (HoLEP)",
+    "year": 2008,
+    "section": "V. PROSTATE",
+    "sub": "Benign Prostatic Hyperplasia",
+    "file": "BJU07341.x.pdf"
+  },
+  {
+    "id": "OP58",
+    "title": "Millin Retropubic Prostatectomy",
+    "year": 2008,
+    "section": "V. PROSTATE",
+    "sub": "Benign Prostatic Hyperplasia",
+    "file": "BJU07925.x.pdf"
+  },
+  {
+    "id": "OP88",
+    "title": "Laparoscopic Treatment of BPH",
+    "year": 2011,
+    "section": "V. PROSTATE",
+    "sub": "Benign Prostatic Hyperplasia",
+    "file": "BJU10157.pdf"
+  },
+  {
+    "id": "OP21",
+    "title": "Anastomotic Urethroplasty",
+    "year": 2005,
+    "section": "VI. URETHRA",
+    "sub": "Anterior Urethral Stricture",
+    "file": "BJU05774.x.pdf"
+  },
+  {
+    "id": "OP43",
+    "title": "Distal Penile Circular Fasciocutaneous Flap Urethroplasty",
+    "year": 2007,
+    "section": "VI. URETHRA",
+    "sub": "Anterior Urethral Stricture",
+    "file": "BJU07027.x.pdf"
+  },
+  {
+    "id": "OP53",
+    "title": "Vessel-Sparing Excision and Primary Anastomosis",
+    "year": 2008,
+    "section": "VI. URETHRA",
+    "sub": "Anterior Urethral Stricture",
+    "file": "BJU07619.x.pdf"
+  },
+  {
+    "id": "OP93",
+    "title": "Ventral Onlay Oral Mucosal Graft Bulbar Urethroplasty",
+    "year": 2011,
+    "section": "VI. URETHRA",
+    "sub": "Anterior Urethral Stricture",
+    "file": "BJU10625.pdf"
+  },
+  {
+    "id": "OP87",
+    "title": "Perineal Urethrostomy",
+    "year": 2011,
+    "section": "VI. URETHRA",
+    "sub": "Urethrostomy",
+    "file": "BJU10139.pdf"
+  },
+  {
+    "id": "OP61",
+    "title": "Prepubic Urethrectomy",
+    "year": 2009,
+    "section": "VI. URETHRA",
+    "sub": "Urethral Cancer",
+    "file": "BJU08201.x.pdf"
+  },
+  {
+    "id": "OP80",
+    "title": "York–Mason Operation",
+    "year": 2010,
+    "section": "VI. URETHRA",
+    "sub": "Rectourethral Fistula",
+    "file": "BJU09460.x.pdf"
+  },
+  {
+    "id": "OP11",
+    "title": "Single Relaxing Incision for Penile Curvature",
+    "year": 2004,
+    "section": "VII. PENIS",
+    "sub": "Penile Curvature / Peyronie's Disease",
+    "file": "BJU05220.x.pdf"
+  },
+  {
+    "id": "OP29",
+    "title": "Peyronie's Plaque Incision and Grafting",
+    "year": 2006,
+    "section": "VII. PENIS",
+    "sub": "Penile Curvature / Peyronie's Disease",
+    "file": "BJU06237.x.pdf"
+  },
+  {
+    "id": "OP26",
+    "title": "Surgical Management of Penile Carcinoma — Primary Lesion",
+    "year": 2006,
+    "section": "VII. PENIS",
+    "sub": "Penile Cancer",
+    "file": "BJU06077.x.pdf"
+  },
+  {
+    "id": "OP28",
+    "title": "Inguinal Lymphadenectomy for Penile Carcinoma",
+    "year": 2006,
+    "section": "VII. PENIS",
+    "sub": "Penile Cancer",
+    "file": "BJU06178.x.pdf"
+  },
+  {
+    "id": "OP73",
+    "title": "Glans Resection and Plastic Repair",
+    "year": 2010,
+    "section": "VII. PENIS",
+    "sub": "Penile Cancer",
+    "file": "BJU09087.x.pdf"
+  },
+  {
+    "id": "OP79",
+    "title": "Penile Disassembly",
+    "year": 2010,
+    "section": "VII. PENIS",
+    "sub": "Penile Reconstruction",
+    "file": "BJU09404.x.pdf"
+  },
+  {
+    "id": "OP37",
+    "title": "Inflatable Penile Prosthesis Implantation",
+    "year": 2007,
+    "section": "VII. PENIS",
+    "sub": "Penile Prosthesis",
+    "file": "BJU06732.x.pdf"
+  },
+  {
+    "id": "OP42",
+    "title": "Circumcision",
+    "year": 2007,
+    "section": "VII. PENIS",
+    "sub": "Circumcision",
+    "file": "BJU06959.x.pdf"
+  },
+  {
+    "id": "OP35",
+    "title": "Antegrade Scrotal Sclerotherapy",
+    "year": 2006,
+    "section": "VIII. SCROTUM, TESTIS & MALE INFERTILITY",
+    "sub": "Varicocele",
+    "file": "BJU06579.x.pdf"
+  },
+  {
+    "id": "OP68",
+    "title": "Microsurgical Varicocelectomy",
+    "year": 2009,
+    "section": "VIII. SCROTUM, TESTIS & MALE INFERTILITY",
+    "sub": "Varicocele",
+    "file": "BJU08768.x.pdf"
+  },
+  {
+    "id": "OP82",
+    "title": "Laparoscopic Varicocelectomy",
+    "year": 2010,
+    "section": "VIII. SCROTUM, TESTIS & MALE INFERTILITY",
+    "sub": "Varicocele",
+    "file": "BJU09709.x.pdf"
+  },
+  {
+    "id": "OP90",
+    "title": "Adult Hydrocele and Spermatocele Surgery",
+    "year": 2011,
+    "section": "VIII. SCROTUM, TESTIS & MALE INFERTILITY",
+    "sub": "Hydrocele & Spermatocele",
+    "file": "BJU10353.pdf"
+  },
+  {
+    "id": "OP63",
+    "title": "Inguinal Orchidectomy for Testicular Cancer",
+    "year": 2009,
+    "section": "VIII. SCROTUM, TESTIS & MALE INFERTILITY",
+    "sub": "Testicular Cancer",
+    "file": "BJU08434.x.pdf"
+  },
+  {
+    "id": "OP47",
+    "title": "Laparoscopic Orchiopexy",
+    "year": 2007,
+    "section": "VIII. SCROTUM, TESTIS & MALE INFERTILITY",
+    "sub": "Undescended Testis",
+    "file": "BJU07249.x.pdf"
+  },
+  {
+    "id": "OP06",
+    "title": "Vasovasostomy",
+    "year": 2004,
+    "section": "VIII. SCROTUM, TESTIS & MALE INFERTILITY",
+    "sub": "Male Infertility / Vas Reconstruction",
+    "file": "BJU04939.x.pdf"
+  },
+  {
+    "id": "OP14",
+    "title": "Snodgrass Tubularized Incised Plate (TIP) Repair",
+    "year": 2005,
+    "section": "IX. PEDIATRIC UROLOGY",
+    "sub": "Hypospadias",
+    "file": "BJU05384.x.pdf"
+  },
+  {
+    "id": "OP27",
+    "title": "Primary Hypospadias Repair with Buccal Mucosa",
+    "year": 2006,
+    "section": "IX. PEDIATRIC UROLOGY",
+    "sub": "Hypospadias",
+    "file": "BJU06119.x.pdf"
+  },
+  {
+    "id": "OP51",
+    "title": "Anterior Detrusor Flap Repair",
+    "year": 2008,
+    "section": "IX. PEDIATRIC UROLOGY",
+    "sub": "Urogenital Sinus",
+    "file": "BJU07443.x.pdf"
+  },
+  {
+    "id": "OP59",
+    "title": "Urogenital Mobilization for Urogenital Sinus Repair",
+    "year": 2008,
+    "section": "IX. PEDIATRIC UROLOGY",
+    "sub": "Urogenital Sinus",
+    "file": "BJU08091.x.pdf"
+  },
+  {
+    "id": "OP45",
+    "title": "Communicating Hydrocele/Hernia Repair",
+    "year": 2007,
+    "section": "IX. PEDIATRIC UROLOGY",
+    "sub": "Pediatric Hydrocele / Hernia",
+    "file": "BJU07098.x.pdf"
+  },
+  {
+    "id": "OP30",
+    "title": "Ureterorenoscopy",
+    "year": 2006,
+    "section": "X. STONE SURGERY & ENDOUROLOGY",
+    "sub": "Ureteroscopy",
+    "file": "BJU06344.x.pdf"
+  },
+  {
+    "id": "OP91",
+    "title": "Flexible Ureterorenoscopy",
+    "year": 2011,
+    "section": "X. STONE SURGERY & ENDOUROLOGY",
+    "sub": "Ureteroscopy",
+    "file": "BJU10418.pdf"
+  },
+  {
+    "id": "OP36",
+    "title": "Percutaneous Nephrolithotomy (PCNL) — Mannheim Technique",
+    "year": 2007,
+    "section": "X. STONE SURGERY & ENDOUROLOGY",
+    "sub": "Percutaneous Stone Surgery",
+    "file": "BJU06613.x.pdf"
+  },
+  {
+    "id": "OP81",
+    "title": "Open Staghorn Stone Surgery",
+    "year": 2010,
+    "section": "X. STONE SURGERY & ENDOUROLOGY",
+    "sub": "Open Stone Surgery",
+    "file": "BJU09523.x.pdf"
+  },
+  {
+    "id": "OP12",
+    "title": "Vesicovaginal Fistula Repair",
+    "year": 2005,
+    "section": "XI. FEMALE UROLOGY & PELVIC FLOOR",
+    "sub": "Vesicovaginal Fistula",
+    "file": "BJU04531.x.pdf"
+  },
+  {
+    "id": "OP75",
+    "title": "Complex Vesicovaginal Fistula Repair with Rotational Bladder Flap ± Gracilis Flap",
+    "year": 2010,
+    "section": "XI. FEMALE UROLOGY & PELVIC FLOOR",
+    "sub": "Vesicovaginal Fistula",
+    "file": "BJU09177.x.pdf"
+  },
+  {
+    "id": "OP20",
+    "title": "Cystocele Repair",
+    "year": 2005,
+    "section": "XI. FEMALE UROLOGY & PELVIC FLOOR",
+    "sub": "Cystocele / Pelvic Organ Prolapse",
+    "file": "BJU05760.x.pdf"
+  },
+  {
+    "id": "OP24",
+    "title": "Transobturator Management of Cystocele",
+    "year": 2006,
+    "section": "XI. FEMALE UROLOGY & PELVIC FLOOR",
+    "sub": "Cystocele / Pelvic Organ Prolapse",
+    "file": "BJU06012.x.pdf"
+  },
+  {
+    "id": "OP86",
+    "title": "Laparoscopic Sacrocolpopexy",
+    "year": 2011,
+    "section": "XI. FEMALE UROLOGY & PELVIC FLOOR",
+    "sub": "Cystocele / Pelvic Organ Prolapse",
+    "file": "BJU10080.x.pdf"
+  },
+  {
+    "id": "OP57",
+    "title": "Artificial Genitourinary Sphincter",
+    "year": 2008,
+    "section": "XII. FUNCTIONAL & RECONSTRUCTIVE UROLOGY",
+    "sub": "Urinary Incontinence",
+    "file": "BJU07872.x.pdf"
+  },
+  {
+    "id": "OP60",
+    "title": "T-Shunt ± Tunnelling for Prolonged Ischaemic Priapism",
+    "year": 2008,
+    "section": "VII. PENIS",
+    "sub": "Priapism",
+    "file": "BJU08174.x.pdf"
+  },
+  {
+    "id": "OP10",
+    "title": "Modified Retroperitoneal Lymphadenectomy",
+    "year": 2004,
+    "section": "XIII. LYMPH NODE & RETROPERITONEAL SURGERY",
+    "sub": "Retroperitoneal Lymph Node Dissection",
+    "file": "BJU05144.x.pdf"
+  },
+  {
+    "id": "OP48",
+    "title": "Laparoscopic Retroperitoneal Lymph Node Dissection",
+    "year": 2007,
+    "section": "XIII. LYMPH NODE & RETROPERITONEAL SURGERY",
+    "sub": "Retroperitoneal Lymph Node Dissection",
+    "file": "BJU07297.x.pdf"
+  },
+  {
+    "id": "OP66",
+    "title": "Laparoscopic Lymphocelectomy",
+    "year": 2009,
+    "section": "XIII. LYMPH NODE & RETROPERITONEAL SURGERY",
+    "sub": "Lymphocele",
+    "file": "BJU08578.x.pdf"
+  },
+  {
+    "id": "OP74",
+    "title": "Shouldice Natural Tissue Repair for Inguinal Hernia",
+    "year": 2010,
+    "section": "XIV. GENERAL / NON-UROLOGICAL PROCEDURE",
+    "sub": "Inguinal Hernia",
+    "file": "BJU09155.x.pdf"
+  },
+  {
+    "id": "OP94",
+    "title": "The dorsal venous complex (DVC): dorsal venous or dorsal vasculature complex? Santorini's plexus revisited",
+    "year": 2011,
+    "section": "V. PROSTATE",
+    "sub": "Surgical anatomy / dorsal venous complex",
+    "file": "BJU10586.x.pdf"
+  }
+]
